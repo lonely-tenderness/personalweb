@@ -16,11 +16,13 @@ describe('真实项目与成长记录数据契约', () => {
     expect(SITE_IDENTITY).toContain('Java 全栈');
   });
 
-  it('仅包含 3 个真实项目且教程项目诚实标注', () => {
+  it('仅包含 5 个真实项目且教程项目诚实标注', () => {
     expect(REAL_PROJECTS.map(p => p.slug)).toEqual([
       'my-first-project',
       'personalweb',
       'saas',
+      'video-factory-studio',
+      'software-factory-workflow',
     ]);
     const first = getRealProjectBySlug('my-first-project');
     expect(first?.isTutorial).toBe(true);
@@ -32,8 +34,8 @@ describe('真实项目与成长记录数据契约', () => {
     expect(firstNav.prev).toBeNull();
     expect(firstNav.next?.slug).toBe('personalweb');
 
-    const lastNav = getAdjacentProjects('saas');
-    expect(lastNav.prev?.slug).toBe('personalweb');
+    const lastNav = getAdjacentProjects('software-factory-workflow');
+    expect(lastNav.prev?.slug).toBe('video-factory-studio');
     expect(lastNav.next).toBeNull();
   });
 

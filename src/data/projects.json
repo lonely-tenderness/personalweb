@@ -71,6 +71,58 @@
       "github": "https://github.com/lonely-tenderness/saas",
       "demo": "",
       "language": "Java"
+    },
+    {
+      "slug": "video-factory-studio",
+      "index": "04",
+      "name": "video-factory-studio",
+      "year": "2026",
+      "status": "已开源",
+      "type": "知识讲解视频工作台 · Electron + FastAPI + React",
+      "isTutorial": false,
+      "summary": "本地运行的知识讲解视频桌面工作台：Electron 壳托管 FastAPI 服务与纯 Python 内核，封装 HyperFrames CLI 完成策划、预览、体检、抽帧复核与渲染导出的完整流程。",
+      "summaryTwo": "设计上刻意不引入流程状态机：项目进度全部从工作区产物实时派生，体检是工具而非门禁，唯一硬限制是归档与导入项目的只读保护。",
+      "background": "做系列知识讲解视频时，反复在命令行、预览、抽帧检查和渲染之间切换效率低，也缺少统一的项目管理视图，因此做了一个把整条生产链收进一个桌面应用的工作台。",
+      "features": [
+        "四个平级功能区：策划与 SPEC、剪辑与预览、检查与抽帧复核、渲染导出，任何区都不因状态被锁定。",
+        "官方 HyperFrames 预览与画布标注（点选/框选并生成 Agent 修改指令）、时间轴多轨编辑与撤销栈。",
+        "lint 体检透传 suggestedColor 建议色值、风格帧与全片抽帧联系表复核、ffprobe 物理验收。",
+        "异步渲染任务含真实流式进度、进程树取消与 HTTP Range 直出；SQLite WAL 持久化与旧库无损迁移。"
+      ],
+      "myRole": "独立完成架构设计、后端内核与全部业务接口、前端四功能区、Electron 桌面壳与 136 项自动化测试。",
+      "stuckAt": "在「进度状态」建模上反复纠结：最初设计了 9 态流程状态机，后来发现创作进度、体检新鲜度与归档封存是三件正交的事，压进一个字段会让状态说谎，最终全部推翻重做。",
+      "resolution": "删除状态机与门禁，只保留 archived 布尔列与 source='imported' 两条只读红线，其余进度一律从 SPEC、hf 工程与产物文件的修改时间实时派生，并用 136 项测试钉死全部不变量。",
+      "learned": "给创作工具加流程状态机是过度设计：人改一行代码就可能让状态失真；把校验做成随时可跑的体检工具、把不可逆操作收敛到少数几条守卫，反而更诚实也更耐用。",
+      "customizedOrNext": "已开源为公开仓库；下一步计划把课程设计期间沉淀的体检规则库与抽帧复核流程回流到真实视频生产链路。",
+      "github": "https://github.com/lonely-tenderness/video-factory-studio",
+      "demo": "",
+      "language": "Python / TypeScript / Electron"
+    },
+    {
+      "slug": "software-factory-workflow",
+      "index": "05",
+      "name": "software-factory-workflow",
+      "year": "2026",
+      "status": "已开源",
+      "type": "AI 多智能体协作工作流 · Node.js",
+      "isTutorial": false,
+      "summary": "一套让多个 CLI 编程智能体（Claude Code、Codex、Devin、Grok 等）在同一工程纪律下协作的规则与脚本体系：统一规则正本、唯一任务派发入口、用量记账与全端配置同步。",
+      "summaryTwo": "核心思路是「能写进钩子或代码检查的限制一律不靠自觉」：派发入口唯一、低成本档位强制、跨模型家族交叉验证、上下文超限自动交接。",
+      "background": "日常同时驱动多个 AI 编程代理干活时，各端规则漂移、派发口径不一、token 消耗不可见，因此把口头约定逐条落成脚本、钩子与机器可读清单。",
+      "features": [
+        "dispatch-worker.mjs 唯一派发入口：自动切号、按 agent 实测 shell 表注入环境提示、按预设强制低 effort。",
+        "settle-dispatch.mjs 用量归账：把 Orca 会话 token 精确结算回每次派发，对并发会话做歧义检测而不是猜。",
+        "config-sync.mjs 把规则、技能白名单、钩子与 MCP 清单同步到全部 agent 端并做漂移检查。",
+        "PreToolUse 守卫拦截危险命令，handoff.mjs 在上下文约 120K tokens 时自动建检查点交接。"
+      ],
+      "myRole": "独立设计整套多智能体工程纪律并实现全部脚本；每个脚本配对 checks 测试文件，改动先过全量自检。",
+      "stuckAt": "用量归账最初把并发运行的会话 token 记串了对方：长跑会话蹭进派发窗口、模型标签为 Mixed/Unknown 的会话被误过滤，导致两次派发的 token 互相顶包。",
+      "resolution": "给匹配器加时间窗约束与候选歧义判定：会话首次事件早于派发启动即排除，多候选按时间差决胜但要求明显领先，否则如实记 ambiguous 并输出候选名单供审计。",
+      "learned": "多智能体系统里最不可信的不是模型而是记账：观测数据有噪声时，宁可报 ambiguous 也不要给一个看似精确的错误数字；规则的价值在于能被测试钉死。",
+      "customizedOrNext": "已脱敏开源（路径与账号占位化）；下一步把技能白名单预算约束与周报指标继续补齐。",
+      "github": "https://github.com/lonely-tenderness/software-factory-workflow",
+      "demo": "",
+      "language": "Node.js"
     }
   ]
 }
